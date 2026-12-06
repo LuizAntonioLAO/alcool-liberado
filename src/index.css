@@ -740,3 +740,67 @@ section:not(.hero) select:focus {
     width: 100%;
   }
 }
+
+/* === Melhoria de leitura, contraste e escala para monitores grandes (27"+) === */
+@media (min-width: 1400px) {
+  html {
+    font-size: 18px;
+  }
+
+  .header-inner,
+  .hero-inner,
+  .main-content {
+    max-width: 980px;
+  }
+}
+
+/* Textos dos cards e resenhas mais legíveis */
+.feed-item {
+  padding: 28px 30px;
+}
+
+.feed-item h2 {
+  font-size: 1.6rem;
+}
+
+.feed-item p {
+  font-size: 1.02rem;
+  line-height: 1.6;
+  color: #cfc6b8;
+}
+
+.feed-meta-inline,
+.feed-autor,
+.comentario-data,
+.media-qtd {
+  font-size: 0.9rem;
+  color: #b5aba0;
+}
+
+.post-meta {
+  font-size: 0.92rem;
+  color: #c7bfb2;
+}
+
+.post-body p {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: #ebe4d8;
+}
+
+/* Rodapé bem dimensionado e centralizado */
+.site-footer {
+  width: 100%;
+  margin-top: 64px;
+  padding: 32px 24px;
+  border-top: 1px solid #2b241d;
+  text-align: center;
+}
+
+.site-footer p {
+  max-width: 980px;
+  margin: 0 auto;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #b5aba0;
+}
