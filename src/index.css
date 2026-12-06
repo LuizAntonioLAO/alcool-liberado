@@ -804,3 +804,79 @@ section:not(.hero) select:focus {
   line-height: 1.6;
   color: #b5aba0;
 }
+
+/* === Correção definitiva de alinhamento, rodapé e escala em 27" === */
+.app-container {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.header-inner,
+.hero-inner,
+.main-content {
+  width: 100%;
+  max-width: 1080px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Deixa filtros e busca lado a lado na mesma linha */
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.filtros {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.search-wrap {
+  width: 300px;
+}
+
+/* Aumenta a leitura em monitores grandes (27" / QHD) */
+@media (min-width: 1400px) {
+  html {
+    font-size: 19px;
+  }
+}
+
+.feed-item {
+  padding: 28px 32px;
+}
+
+.feed-item h2 {
+  font-size: 1.55rem;
+}
+
+.feed-item p {
+  font-size: 1rem;
+  color: #d6cfc2;
+}
+
+/* Centraliza o rodapé de verdade e empurra para o fim da tela */
+.site-footer {
+  width: 100%;
+  margin-top: auto;
+  padding: 36px 24px;
+  border-top: 1px solid #2b241d;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.site-footer p {
+  margin: 0 auto;
+  font-size: 0.9rem;
+  color: #a89f91;
+  text-align: center;
+}
