@@ -880,3 +880,35 @@ section:not(.hero) select:focus {
   color: #a89f91;
   text-align: center;
 }
+
+/* Barra superior da resenha com botão de compartilhar */
+.post-top-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.post-top-actions .btn-voltar {
+  margin-bottom: 0;
+}
+
+.btn-share {
+  background: rgba(251, 191, 36, 0.12);
+  border: 1px solid rgba(251, 191, 36, 0.35);
+  color: #fbbf24;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-share:hover {
+  background: rgba(251, 191, 36, 0.22);
+  border-color: #fbbf24;
+}

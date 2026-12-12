@@ -4,7 +4,10 @@ import { supabase } from './lib/supabase';
 import Comentarios from './components/Comentarios';
 
 export default function App() {
-  const [postSelecionado, setPostSelecionado] = useState(null);
+  const [slugSelecionado, setSlugSelecionado] = useState(() =>
+    new URLSearchParams(window.location.search).get('post')
+  );
+  const [copiado, setCopiado] = useState(false);
   const [filtro, setFiltro] = useState('Todos');
   const [busca, setBusca] = useState('');
   const [maiorDeIdade, setMaiorDeIdade] = useState(
@@ -43,6 +46,55 @@ export default function App() {
     }
     carregarResenhas();
   }, []);
+
+  // Faz o botão Voltar do navegador funcionar com os links das resenhas
+  useEffect(() => {
+    function aoMudarUrl() {
+      const params = new URLSearchParams(window.location.search);
+      setSlugSelecionado(params.get('post'));
+      setCopiado(false);
+    }
+    window.addEventListener('popstate', aoMudarUrl);
+    return () => window.removeEventListener('popstate', aoMudarUrl);
+  }, []);
+
+  function abrirPost(slug) {
+    setSlugSelecionado(slug);
+    setCopiado(false);
+    const url = new URL(window.location.href);
+    if (slug) {
+      url.searchParams.set('post', slug);
+    } else {
+      url.searchParams.delete('post');
+    }
+    window.history.pushState({}, '', url);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  async function compartilharPost(post) {
+    const url = `${window.location.origin}/?post=${post.slug}`;
+
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: `${post.titulo} — Álcool Liberado`,
+          text: post.subtitulo,
+          url,
+        });
+        return;
+      } catch {
+        // Usuário cancelou o menu de compartilhamento
+      }
+    }
+
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopiado(true);
+      setTimeout(() => setCopiado(false), 2500);
+    } catch {
+      window.prompt('Copie o link da resenha:', url);
+    }
+  }
 
   function confirmarIdade() {
     localStorage.setItem('maior18', 'true');
@@ -143,6 +195,10 @@ export default function App() {
     ...postsFixos.map((p) => ({ ...p, autor: 'Álcool Liberado', daComunidade: false })),
   ];
 
+  const postSelecionado = slugSelecionado
+    ? todosPosts.find((p) => p.slug === slugSelecionado) || null
+    : null;
+
   const categorias = ['Todos', 'Resenha', 'Drinks', 'Comunidade'];
   const postsFiltrados = todosPosts.filter((p) => {
     const passaCategoria =
@@ -171,13 +227,7 @@ export default function App() {
     <div className="app-container">
       <header className="site-header">
         <div className="header-inner">
-          <button
-            className="logo-btn"
-            onClick={() => {
-              setPostSelecionado(null);
-              window.scrollTo({ top: 0, behavior: 'smooth' });
-            }}
-          >
+          <button className="logo-btn" onClick={() => abrirPost(null)}>
             <span className="logo-dot" /> Álcool Liberado
           </button>
           <button
@@ -205,12 +255,21 @@ export default function App() {
       <main className="main-content">
         {postSelecionado ? (
           <article className="post-view">
-            <button
-              className="btn-voltar"
-              onClick={() => setPostSelecionado(null)}
-            >
-              ← Voltar para todos os textos
-            </button>
+            <div className="post-top-actions">
+              <button
+                className="btn-voltar"
+                onClick={() => abrirPost(null)}
+              >
+                ← Voltar para todos os textos
+              </button>
+              <button
+                type="button"
+                className="btn-share"
+                onClick={() => compartilharPost(postSelecionado)}
+              >
+                {copiado ? '✓ Link copiado!' : 'Compartilhar resenha'}
+              </button>
+            </div>
 
             <div className="post-meta">
               <span className="badge">{postSelecionado.categoria}</span>
@@ -292,7 +351,7 @@ export default function App() {
                   <article
                     key={post.slug}
                     className="feed-item"
-                    onClick={() => setPostSelecionado(post)}
+                    onClick={() => abrirPost(post.slug)}
                   >
                     <div className="feed-main">
                       <div className="badges-row">
